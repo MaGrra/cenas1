@@ -10,4 +10,6 @@ Taustiņi: Enter tālāk vai apstiprināt, ↑ ↓ vairāk vai mazāk, ← → b
 
 Bez interneta: lejupielādē visu mapi un atver `index.html`.
 
+Otra spēle šajā pašā vietā: [Kur tas ir?](geo/), vietu minēšana kartē: https://magrra.github.io/cenas1/geo/
+
 Sludinājumu teksti un bildes pieder to autoriem (ss.lv, 2026. gada decembris).

@@ -1,0 +1,44 @@
+# Bilžu autori
+
+**Uzmanību: te redzamas atbildes.** Visas bildes ir no Wikimedia Commons, samazinātas un apgrieztas.
+
+- 01-1.jpg: [Kinderdijk in Netherlands, 2006.jpg](https://commons.wikimedia.org/wiki/File:Kinderdijk_in_Netherlands,_2006.jpg), Yannick HEINRICH (ArcturusM51), CC BY-SA 4.0
+- 01-2.jpg: [The windmills of Kinderdijk.JPG](https://commons.wikimedia.org/wiki/File:The_windmills_of_Kinderdijk.JPG), Tarod, CC BY-SA 3.0 nl
+- 02-1.jpg: [Alberobello, Italy 01.jpg](https://commons.wikimedia.org/wiki/File:Alberobello,_Italy_01.jpg), Bernard Gagnon, CC0
+- 02-2.jpg: [Alberobello BW 2016-10-16 13-44-51.jpg](https://commons.wikimedia.org/wiki/File:Alberobello_BW_2016-10-16_13-44-51.jpg), Berthold Werner, CC BY-SA 3.0
+- 03-1.jpg: [Hallstatt 1.jpg](https://commons.wikimedia.org/wiki/File:Hallstatt_1.jpg), Dimitry Anikin, CC0
+- 03-2.jpg: [Hallstatt (50382744932).jpg](https://commons.wikimedia.org/wiki/File:Hallstatt_(50382744932).jpg), Kent Wang from Barcelona, Spain, CC BY-SA 2.0
+- 04-1.jpg: [Ronda - View from Puente Nuevo - 5.jpg](https://commons.wikimedia.org/wiki/File:Ronda_-_View_from_Puente_Nuevo_-_5.jpg), Benjamin Smith, CC BY-SA 4.0
+- 04-2.jpg: [Panorama of Ronda.jpg](https://commons.wikimedia.org/wiki/File:Panorama_of_Ronda.jpg), Tesla Delacroix, CC BY-SA 4.0
+- 05-1.jpg: [Meteore1.jpg](https://commons.wikimedia.org/wiki/File:Meteore1.jpg), Anastasios Fragkou, CC BY-SA 4.0
+- 05-2.jpg: [Grece2011-084.jpg](https://commons.wikimedia.org/wiki/File:Grece2011-084.jpg), stephanemat, CC BY-SA 3.0
+- 06-1.jpg: [Costa Nova - Colorful houses 05.jpg](https://commons.wikimedia.org/wiki/File:Costa_Nova_-_Colorful_houses_05.jpg), Einaz80, CC BY-SA 4.0
+- 06-2.jpg: [Costa Nova - Colorful houses 03.jpg](https://commons.wikimedia.org/wiki/File:Costa_Nova_-_Colorful_houses_03.jpg), Einaz80, CC BY-SA 4.0
+- 07-1.jpg: [Český Krumlov - panoramio (78).jpg](https://commons.wikimedia.org/wiki/File:%C4%8Cesk%C3%BD_Krumlov_-_panoramio_(78).jpg), Tanya Dedyukhina, CC BY 3.0
+- 07-2.jpg: [Cesky Krumlov 55.jpg](https://commons.wikimedia.org/wiki/File:Cesky_Krumlov_55.jpg), Scotch Mist, CC BY-SA 4.0
+- 08-1.jpg: [Cobh - St Colman's Cathedral from Kennedy Pier - geograph.org.uk - 7930776.jpg](https://commons.wikimedia.org/wiki/File:Cobh_-_St_Colman%27s_Cathedral_from_Kennedy_Pier_-_geograph.org.uk_-_7930776.jpg), Colin Park, CC BY-SA 2.0
+- 08-2.jpg: [Houses in Harbour Hill - geograph.org.uk - 7597633.jpg](https://commons.wikimedia.org/wiki/File:Houses_in_Harbour_Hill_-_geograph.org.uk_-_7597633.jpg), Marathon, CC BY-SA 2.0
+- 09-1.jpg: [View of Dinant, with the Collégiale and Citadelle, from Avenue Colonel Cadoux, 2025.jpg](https://commons.wikimedia.org/wiki/File:View_of_Dinant,_with_the_Coll%C3%A9giale_and_Citadelle,_from_Avenue_Colonel_Cadoux,_2025.jpg), DimiTalen, CC0
+- 09-2.jpg: [Dinant vue de la Citadelle (7550142392).jpg](https://commons.wikimedia.org/wiki/File:Dinant_vue_de_la_Citadelle_(7550142392).jpg), ines s., CC BY 2.0
+- 10-1.jpg: [Étretat 2026.jpg](https://commons.wikimedia.org/wiki/File:%C3%89tretat_2026.jpg), Fischer1961, CC BY-SA 4.0
+- 10-2.jpg: [Strand von Étretat 04.jpg](https://commons.wikimedia.org/wiki/File:Strand_von_%C3%89tretat_04.jpg), Olaf Meister, CC BY-SA 4.0
+- 11-1.jpg: [Marsaxlokk port rybacki 02.jpg](https://commons.wikimedia.org/wiki/File:Marsaxlokk_port_rybacki_02.jpg), Andrzej Otrębski, CC BY-SA 4.0
+- 11-2.jpg: [Marsaxlokk3785.jpg](https://commons.wikimedia.org/wiki/File:Marsaxlokk3785.jpg), Dušan Smetana, CC BY-SA 4.0
+- 12-1.jpg: [Old Porvoo.jpg](https://commons.wikimedia.org/wiki/File:Old_Porvoo.jpg), PopkovAlexander, CC BY-SA 4.0
+- 12-2.jpg: [Porvoo - Old Porvoo - 20180819141223.jpg](https://commons.wikimedia.org/wiki/File:Porvoo_-_Old_Porvoo_-_20180819141223.jpg), Nemo bis, CC BY-SA 4.0
+- 13-1.jpg: [Slovenia 2026 706 Piran.jpg](https://commons.wikimedia.org/wiki/File:Slovenia_2026_706_Piran.jpg), Scotch Mist, CC BY-SA 4.0
+- 13-2.jpg: [Slovenia 2026 780 Piran.jpg](https://commons.wikimedia.org/wiki/File:Slovenia_2026_780_Piran.jpg), Scotch Mist, CC BY-SA 4.0
+- 14-1.jpg: [NRWTag W Sparkassenturm 07 ies.jpg](https://commons.wikimedia.org/wiki/File:NRWTag_W_Sparkassenturm_07_ies.jpg), Frank Vincentz, CC BY-SA 3.0
+- 14-2.jpg: [Wuppertal Schwebebahn Generation 15.jpg](https://commons.wikimedia.org/wiki/File:Wuppertal_Schwebebahn_Generation_15.jpg), guillanst, CC BY-SA 4.0
+- 15-1.jpg: [RO MM Sapanta merry cemetery 2.jpg](https://commons.wikimedia.org/wiki/File:RO_MM_Sapanta_merry_cemetery_2.jpg), Andrei Stroe, CC BY-SA 3.0
+- 15-2.jpg: [Close-up of painted portraits, Merry Cemetery, Săpânța, 2017.jpg](https://commons.wikimedia.org/wiki/File:Close-up_of_painted_portraits,_Merry_Cemetery,_S%C4%83p%C3%A2n%C8%9Ba,_2017.jpg), DimiTalen, CC0
+- 16-1.jpg: [Poland 2025 271 Zalipie - Floral-Painted Cottage.jpg](https://commons.wikimedia.org/wiki/File:Poland_2025_271_Zalipie_-_Floral-Painted_Cottage.jpg), Scotch Mist, CC BY-SA 4.0
+- 16-2.jpg: [Poland 2025 287 Zalipie - New Floral-Painted Cottage.jpg](https://commons.wikimedia.org/wiki/File:Poland_2025_287_Zalipie_-_New_Floral-Painted_Cottage.jpg), Scotch Mist, CC BY-SA 4.0
+- 17-1.jpg: [00 2786 Kiruna, a town in Norrbotten, Sweden.jpg](https://commons.wikimedia.org/wiki/File:00_2786_Kiruna,_a_town_in_Norrbotten,_Sweden.jpg), W. Bulach, CC BY-SA 4.0
+- 17-2.jpg: [Kiruna September 2017 01.jpg](https://commons.wikimedia.org/wiki/File:Kiruna_September_2017_01.jpg), Arild Vågen, CC BY-SA 4.0
+- 18-1.jpg: [Belogradchik rocks and fortress.jpg](https://commons.wikimedia.org/wiki/File:Belogradchik_rocks_and_fortress.jpg), Klearchos Kapoutsis, CC BY 2.0
+- 18-2.jpg: [Област Видин - Белоградчик - Белоградчишки скали - (8).jpg](https://commons.wikimedia.org/wiki/File:%D0%9E%D0%B1%D0%BB%D0%B0%D1%81%D1%82_%D0%92%D0%B8%D0%B4%D0%B8%D0%BD_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D0%BA_-_%D0%91%D0%B5%D0%BB%D0%BE%D0%B3%D1%80%D0%B0%D0%B4%D1%87%D0%B8%D1%88%D0%BA%D0%B8_%D1%81%D0%BA%D0%B0%D0%BB%D0%B8_-_(8).jpg), Камен Ханджиев, CC BY-SA 4.0
+- 19-1.jpg: [Radioteleskop RT-32 Ventspils.jpg](https://commons.wikimedia.org/wiki/File:Radioteleskop_RT-32_Ventspils.jpg), Kompetenter, CC BY-SA 4.0
+- 19-2.jpg: [Radioteleskop RT-32 Ventspils, Nahansicht.jpg](https://commons.wikimedia.org/wiki/File:Radioteleskop_RT-32_Ventspils,_Nahansicht.jpg), Kompetenter, CC BY-SA 4.0
+- 20-1.jpg: [013 15 Čičmany, Slovakia - panoramio - Laci30 (2).jpg](https://commons.wikimedia.org/wiki/File:013_15_%C4%8Ci%C4%8Dmany,_Slovakia_-_panoramio_-_Laci30_(2).jpg), Laci30, CC BY 3.0
+- 20-2.jpg: [013 15 Čičmany, Slovakia - panoramio - Laci30 (4).jpg](https://commons.wikimedia.org/wiki/File:013_15_%C4%8Ci%C4%8Dmany,_Slovakia_-_panoramio_-_Laci30_(4).jpg), Laci30, CC BY 3.0

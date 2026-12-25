@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="lv">
+<head>
+<meta charset="utf-8">
+<title>Kur tas ir?</title>
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="fonti/fonti.css">
+<style>
+:root{color-scheme:dark;--ground:#0c3837;--deep:#072725;--snow:#fff;--ink:#14201f;--soft:#53625f;--tag:#ffd52e;--t0:#cf1f36;--t1:#1b62c4;--mist:#bfd8d3;--sea:#0e4a57;--land:#f4ebd3;--dim:#7f9c95}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+html{font-size:clamp(14px,min(1.05vw,1.9vh),44px)}
+body{margin:0;background:var(--ground);color:var(--snow);font:1.05rem/1.45 Commissioner,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}
+h1,.num{font-family:"Shantell Sans","Comic Sans MS",cursive;font-weight:800;line-height:1.05}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:.6rem;min-height:max(44px,2.6rem);padding:.4rem 1.1rem;font-weight:650;background:var(--ink);color:#fff}
+button:hover{filter:brightness(1.15)}
+button:disabled{opacity:.4;cursor:default;filter:none}
+:focus-visible{outline:.2rem solid #fff;outline-offset:.15rem;box-shadow:0 0 0 .4rem #000}
+.quiet{background:transparent;color:var(--mist);border:1px solid #3d6b67}
+.go{background:var(--tag);color:var(--ink);font-size:1.5rem;padding:.7rem 2rem}
+.t0{background:var(--t0)}.t1{background:var(--t1)}
+.chip{display:inline-block;color:#fff;border-radius:.5rem;padding:.05em .5em;overflow-wrap:anywhere}
+
+/* start */
+.start{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+.scene{position:relative;background:var(--sea);overflow:hidden;min-height:20rem}
+.scene svg{position:absolute;inset:0;width:100%;height:100%}
+.bob{animation:bob 2.6s ease-in-out infinite alternate}
+@keyframes bob{to{transform:translateY(-70px)}}
+.set{padding:clamp(20px,3vw,4rem);display:flex;flex-direction:column;gap:1.3rem;justify-content:center;max-width:52rem}
+.set h1{font-size:clamp(34px,3.6rem,150px)}
+.set .rule{font-size:1.2rem;color:#e4f0ee;max-width:34em}
+.names{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.names label{border-radius:.8rem;padding:.7rem .9rem;display:block;font-size:max(13px,.9rem)}
+.names input{display:block;width:100%;border:0;border-bottom:2px solid #ffffff90;background:transparent;color:#fff;font-size:max(16px,1.5rem);font-weight:700;padding:.2rem 0;border-radius:0}
+.opts{display:grid;gap:.6rem}
+fieldset{border:0;padding:0;margin:0;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+legend{float:left;width:13.5rem;padding:0;color:var(--mist)}
+.pick{position:relative}
+.pick input{position:absolute;inset:0;opacity:0;margin:0;width:100%;height:100%;cursor:pointer}
+.pick span{display:grid;place-items:center;min-width:max(48px,3.4rem);min-height:max(44px,2.3rem);padding:0 .7rem;border-radius:.5rem;background:#154a47;font-weight:600}
+.pick input:checked+span{background:#fff;color:var(--ink)}
+.pick input:focus-visible+span{outline:.2rem solid var(--tag);outline-offset:.1rem}
+.row{display:flex;gap:.7rem;flex-wrap:wrap;align-items:center}
+.small{font-size:max(13px,.92rem);color:var(--mist)}
+
+/* play */
+.play{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr) auto}
+.top{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem;padding:.7rem 1.4rem}
+.team{display:flex;align-items:center;gap:.8rem;font-size:1.45rem;font-weight:700}
+.team svg{width:2.6rem;flex:none}
+.team b{font:800 2.6rem/1 "Shantell Sans",cursive;font-variant-numeric:tabular-nums}
+.team span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.team.r{justify-content:flex-end}
+.team.bump svg{animation:bump .7s 2}
+@keyframes bump{50%{transform:translateY(-.5rem) rotate(-14deg)}}
+.mid{text-align:center;color:var(--mist);font-weight:600}
+.mid .row{justify-content:center;gap:.35rem;margin-top:.2rem}
+.mid button{min-height:max(36px,2rem);padding:0 .7rem;font-size:max(13px,.85rem)}
+.stage{min-height:0;background:var(--deep);display:grid}
+.pic{padding:0;background:none;border-radius:0;min-height:0;position:relative;overflow:hidden;display:block;cursor:zoom-in}
+.pic:focus-visible{outline-offset:-.4rem;box-shadow:none}
+.pic:hover{filter:none}
+.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.look{grid-template-columns:1fr 1fr;gap:.5rem;padding:.5rem}
+.pin{grid-template-columns:auto minmax(0,1fr)}
+.side{display:grid;grid-template-rows:repeat(2,minmax(0,1fr));gap:.4rem;padding:.4rem;min-height:0;aspect-ratio:2/3;height:100%}
+.show{grid-template-columns:minmax(0,34rem) minmax(0,1fr)}
+.panel{background:#fff;color:var(--ink);padding:1.4rem 1.6rem;display:flex;flex-direction:column;gap:1rem;min-height:0;overflow-y:auto}
+.panel h2{font-size:2.3rem;line-height:1.1}
+.panel .land{font-size:1.35rem;color:var(--soft);font-weight:600}
+.panel .note{font-size:1.25rem;line-height:1.35}
+.panel .duo{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;margin-top:auto;flex:0 1 11.3rem;min-height:7rem}
+.panel .duo .pic{border-radius:.4rem}.panel .duo img{object-fit:cover}
+.cr{font-size:max(11px,.72rem);color:var(--soft);line-height:1.3;overflow-wrap:anywhere}
+.cr a{color:inherit}
+.res{border-radius:.8rem;color:#fff;padding:.7rem 1rem .8rem;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.1rem 1rem}
+.res .who{font-size:1.25rem;font-weight:700;overflow-wrap:anywhere}
+.res .num{font-size:2.7rem}
+.res .far{font-size:1.25rem}
+.res .best{background:#fff;color:var(--ink);border-radius:.4rem;padding:0 .45em;font-size:.85em;font-weight:700;margin-left:.4em}
+.res i{grid-column:1/-1;height:.55rem;border-radius:1rem;background:#ffffff45;overflow:hidden;margin-top:.35rem}
+.res i:after{content:"";display:block;height:100%;width:var(--w);background:#fff;border-radius:1rem;animation:grow .9s ease-out}
+@keyframes grow{from{width:0}}
+
+/* map */
+.mapbox{position:relative;min-height:0;background:var(--sea);overflow:hidden;touch-action:none;user-select:none}
+.mapbox svg.m{position:absolute;inset:0;width:100%;height:100%;display:block}
+.can svg.m{cursor:crosshair}.can.drag svg.m{cursor:grabbing}
+.oth{fill:var(--dim);stroke:#5d7d76;stroke-width:1;vector-effect:non-scaling-stroke}
+.eu{fill:var(--land);stroke:#a08d5e;stroke-width:1.4;vector-effect:non-scaling-stroke;stroke-linejoin:round}
+.lakes{fill:var(--sea)}
+.riv{fill:none;stroke:#7fb0b8;stroke-width:1;vector-effect:non-scaling-stroke}
+.ln{fill:none;stroke-width:.35rem;stroke-dasharray:.2rem .7rem;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.drop{animation:drop .45s cubic-bezier(.3,1.5,.6,1)}
+@keyframes drop{from{transform:translateY(-6rem);opacity:0}}
+.zoom{position:absolute;right:.8rem;top:.8rem;display:grid;gap:.4rem}
+.zoom button{width:max(44px,3rem);height:max(44px,3rem);padding:0;font-size:1.6rem;line-height:1;background:#fff;color:var(--ink);box-shadow:0 1px 4px #0006}
+.key{position:absolute;left:.8rem;bottom:.8rem;background:#072725e0;border-radius:.5rem;padding:.35rem .7rem;font-size:max(13px,.95rem);pointer-events:none}
+.key b{display:inline-block;width:1em;height:1em;border-radius:.2em;background:var(--land);vertical-align:-.12em;margin-right:.35em}
+
+.act{position:relative;background:var(--tag);color:var(--ink);padding:1.1rem 1.6rem .9rem;display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:1.6rem;align-items:center;min-height:7.4rem}
+.act .q{font-size:1.9rem;font-weight:700;line-height:1.3}
+.act .q small{display:block;font-size:1.1rem;font-weight:500;margin-top:.2rem}
+.bar{position:absolute;left:0;top:0;height:.5rem;width:100%;background:var(--ink);transform-origin:left;transition:transform .25s linear}
+.clock{font:800 4.2rem/1 "Shantell Sans",cursive;min-width:2.3em;text-align:center;font-variant-numeric:tabular-nums}
+.clock.hot{color:#b00d22}
+.clock.over{background:#b00d22;color:#fff;border-radius:.7rem;padding:.1em .15em}
+.do{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.do button{font-size:1.35rem;min-height:max(48px,3.6rem)}
+.do .alt{background:transparent;color:var(--ink);border:2px solid #14201f80;font-size:1.05rem}
+
+/* end */
+.end{max-width:92rem;margin:auto;padding:clamp(20px,3vw,3.5rem);display:grid;gap:1.8rem}
+.fin{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:2rem;align-items:center;background:var(--tag);color:var(--ink);border-radius:1.2rem;padding:1.6rem 2rem}
+.fin h1{font-size:clamp(28px,3.2rem,120px);text-align:center}
+.fin div{display:flex;align-items:center;gap:1rem;font-size:1.5rem;font-weight:700}
+.fin div svg{width:5rem;flex:none}.fin div b{font:800 4.2rem/1 "Shantell Sans",cursive}
+.fin p{display:grid;gap:.2rem;line-height:1.15;overflow-wrap:anywhere}.fin p,.fin b{min-width:max-content}.fin b{white-space:nowrap}
+.fin div:last-child{justify-content:flex-end;text-align:right}
+.list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,27rem),1fr));gap:.8rem;padding:0;margin:0;list-style:none}
+.list li{background:#fff;color:var(--ink);border-radius:.7rem;display:grid;grid-template-columns:8rem 1fr;gap:.9rem;overflow:hidden;padding-right:.9rem}
+.list img{width:8rem;height:100%;min-height:8rem;object-fit:cover;display:block}
+.list li>div{padding:.6rem 0;display:grid;gap:.3rem;align-content:center}
+.list strong{line-height:1.2}
+.list .chip{font-size:max(13px,.95rem);font-weight:600}
+
+dialog{border:0;border-radius:1rem;background:#fff;color:var(--ink);padding:1.6rem;max-height:96dvh}
+dialog::backdrop{background:#041716e0}
+dialog h2{font-size:1.6rem;margin-bottom:.4rem}
+dialog .quiet{color:var(--ink);border-color:#93a5a2}
+.ask{width:min(34rem,94vw)}
+.photo{padding:0;background:none;max-width:98vw;border-radius:.4rem;overflow:hidden}
+.photo img{display:block;width:min(97vw,calc(95dvh*4/3));cursor:zoom-out}
+
+@media(max-width:860px),(max-aspect-ratio:1/1){
+ html{font-size:clamp(14px,1.9vw,24px)}
+ .start{grid-template-columns:minmax(0,1fr)}.scene{min-height:15rem;height:34vh}
+ .set{max-width:none}
+ .play{height:auto;min-height:100%;grid-template-rows:auto auto auto}
+ .look{grid-template-columns:minmax(0,1fr)}.look .pic{aspect-ratio:4/3}
+ .pin,.show{grid-template-columns:minmax(0,1fr)}
+ .side{grid-template-columns:1fr 1fr;grid-template-rows:auto;height:auto;aspect-ratio:auto}.side .pic{aspect-ratio:4/3}
+ .mapbox{height:58vh}.show .mapbox{grid-row:1}.panel .duo{flex-basis:auto;height:36vw}
+ .act{position:sticky;bottom:0;grid-template-columns:minmax(0,1fr) auto;gap:.6rem 1rem;padding:1rem}
+ .do{grid-column:1/-1;grid-row:2;justify-content:stretch}.do>*{flex:1 1 auto;justify-content:center}
+ .act .q{font-size:1.4rem}.clock{font-size:3rem}
+ .top{padding:.6rem 1rem;grid-template-columns:1fr 1fr}.mid{grid-column:1/-1;grid-row:2}
+ legend{width:100%}
+ .fin p{min-width:0}.fin{grid-template-columns:1fr 1fr;gap:1rem;padding:1.2rem}.fin h1{grid-column:1/-1;grid-row:1}
+ .fin div b{font-size:2.4rem}.fin div svg{width:2.6rem}
+}
+@media(prefers-reduced-motion:reduce){*,*:after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<main id="app" style="height:100%"><noscript>Spēlei vajag JavaScript.</noscript></main>
+<dialog id="dlg"></dialog>
+<script src="dati.js"></script>
+<script src="karte.js"></script>
+<script>
+{
+const D=window.VIETAS, K=window.KARTE, by=new Map(D.map(x=>[x.nr,x]));
+const $=(s,e=document)=>e.querySelector(s), $$=(s,e=document)=>[...e.querySelectorAll(s)];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const group=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+
+/* ---------- points: 1000 on the spot (up to 10 km off), then less with every kilometre, never under 50 for a pin ---------- */
+const NEAR=10, FADE=600, MOST=1000, LEAST=50;
+const points=d=>d==null?0:Math.round(LEAST+(MOST-LEAST)*Math.exp(-Math.max(0,d-NEAR)/FADE));
+
+/* ---------- the map's projection (equal-area, centred on 52° N 10° E; the same one is in tools/geo_karte.py) ---------- */
+const R=6371, rad=Math.PI/180, L0=10*rad, P0=52*rad;
+const fw=([lon,lat])=>{const l=lon*rad-L0,p=lat*rad,k=Math.sqrt(2/(1+Math.sin(P0)*Math.sin(p)+Math.cos(P0)*Math.cos(p)*Math.cos(l)));return [R*k*Math.cos(p)*Math.sin(l),-R*k*(Math.cos(P0)*Math.sin(p)-Math.sin(P0)*Math.cos(p)*Math.cos(l))]};
+const inv=([x,y])=>{y=-y;const r=Math.hypot(x,y)||1e-9,c=2*Math.asin(Math.min(1,r/2/R));return [(L0+Math.atan2(x*Math.sin(c),r*Math.cos(P0)*Math.cos(c)-y*Math.sin(P0)*Math.sin(c)))/rad,Math.asin(Math.cos(c)*Math.sin(P0)+y*Math.sin(c)*Math.cos(P0)/r)/rad]};
+const dist=(a,b)=>{const p=a[1]*rad,q=b[1]*rad,h=Math.sin((q-p)/2)**2+Math.cos(p)*Math.cos(q)*Math.sin((b[0]-a[0])*rad/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
+
+/* saved in this browser: settings, what has been played, the game in progress */
+const mem={get(k,d){try{return JSON.parse(localStorage.getItem('kur-'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('kur-'+k,JSON.stringify(v))}catch{}}};
+let O={names:['Sarkanie','Zilie'],n:20,look:30,pin:45,first:0,sound:true,...mem.get('opt',{})};
+let played=mem.get('played',[]), G=null;   // G is the game being played
+const saveO=()=>mem.set('opt',O), saveG=()=>mem.set('game',G);
+
+/* sound */
+let ac;
+const beep=(f,t=.12,v=.12,at=0,type='triangle')=>{if(!O.sound)return;try{ac??=new AudioContext();const o=ac.createOscillator(),g=ac.createGain(),s=ac.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(v,s);g.gain.exponentialRampToValueAtTime(.0001,s+t);o.connect(g).connect(ac.destination);o.start(s);o.stop(s+t)}catch{}};
+const snd={tick:()=>beep(880,.06,.06),put:()=>beep(620,.08,.1),go:()=>{beep(523,.15);beep(784,.25,.12,.13)},late:()=>beep(170,.7,.2,0,'sawtooth'),win:()=>[523,659,784,1047].forEach((f,i)=>beep(f,.3,.13,i*.11))};
+
+let mid=0;
+const mitten=c=>{const i='m'+(mid++),[a,b]=c?['#2f7be0','#134a98']:['#e8364d','#9d1226'];return `<svg viewBox="0 0 120 150" aria-hidden="true"><defs><clipPath id="${i}"><path d="M30 110V52C30 22 46 6 67 6s37 16 37 46v58z"/></clipPath></defs><path d="M36 96C18 90 3 70 8 55c4-11 17-9 22 2l10 20z" fill="${b}"/><g clip-path="url(#${i})"><path d="M0 0h120v120H0z" fill="${a}"/><path d="M84 0h40v120H78C92 80 92 40 84 0z" fill="${b}"/><path d="M26 74l10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12M26 88l10-12 10 12 10-12 10 12 10-12 10 12 10-12 10 12" fill="none" stroke="#fff" stroke-width="5"/><path d="M67 24l9 12-9 12-9-12z" fill="#fff"/></g><rect x="24" y="106" width="86" height="38" rx="9" fill="#fff"/><path d="M38 110v30M53 110v30M68 110v30M83 110v30M98 110v30" stroke="${a}" stroke-width="4" stroke-linecap="round"/></svg>`};
+const chip=t=>`<span class="chip t${t}">${esc(O.names[t])}</span>`;
+
+/* pins: the tip is at 0,0; sizes are in screen pixels and the map scales them. 0 and 1 are the teams, 2 is the real place */
+const PIN=['#cf1f36','#1b62c4','#ffd52e'];
+const pinShape=c=>`<ellipse rx="9" ry="3.5" fill="#0005"/><path d="M0 0C-5-17-19-25-19-42a19 19 0 1 1 38 0C19-25 5-17 0 0z" fill="${PIN[c]}" stroke="${c===2?'#14201f':'#fff'}" stroke-width="3"/>`+(c===2?`<path d="M0-55l4 8.600 9.400 1.100-7 6.400 1.900 9.300L0-34.300l-8.300 4.700 1.900-9.300-7-6.400 9.400-1.100z" fill="#14201f"/>`:`<text y="-34.500" text-anchor="middle" font-family="Shantell Sans,cursive" font-weight="800" font-size="23" fill="#fff">${c+1}</text>`);
+
+const land=()=>`<path class="oth" d="${K.oth}"/>${K.eu.map(d=>`<path class="eu" d="${d}"/>`).join('')}<path class="lakes" d="${K.lakes}"/><path class="riv" d="${K.riv}"/>`;
+const scene=()=>{const at=(p,c,s,cls='')=>{const [x,y]=fw(p);return `<g transform="translate(${x} ${y}) scale(${s})"><g class="${cls}">${pinShape(c)}</g></g>`};
+  return `<svg viewBox="-1500 -1950 3300 3700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${land()}${at([14.6,47.5],0,9)}${at([27,53.5],1,9)}<g transform="translate(120 -350)"><g class="bob"><path d="M0 0C-90-330-400-480-400-830a400 400 0 1 1 800 0C400-480 90-330 0 0z" fill="#ffd52e" stroke="#14201f" stroke-width="34"/><text y="-650" text-anchor="middle" font-family="Shantell Sans,cursive" font-weight="800" font-size="560" fill="#14201f">?</text></g></g></svg>`};
+
+/* ---------- the map ---------- */
+let M=null;
+function map(el,{pins=[],place=null,key=true}={}){
+  const [bx,by0,bw,bh]=K.box, PAD=[1700,250];
+  el.classList.toggle('can',!!place);
+  el.innerHTML=`<svg class="m" role="img" aria-label="Eiropas karte">${land()}<g class="lines"></g><g class="pins"></g></svg><div class="zoom"><button data-z="in" aria-label="Pietuvināt" title="Pietuvināt">+</button><button data-z="out" aria-label="Attālināt" title="Attālināt">−</button><button data-z="all" aria-label="Visa karte" title="Visa karte" style="font-size:1.1rem">1:1</button></div>${key?`<div class="key"><b></b>Eiropas Savienība</div>`:''}`;
+  const svg=$('svg.m',el),gp=$('.pins',el),gl=$('.lines',el);let V=null,raf=0;
+  const size=()=>[el.clientWidth||1,el.clientHeight||1];
+  const homeH=()=>{const [w,h]=size();return Math.max(bh,bw*h/w)};
+  const clamp=v=>{const [w,h]=size(),H=homeH(),vh=Math.min(H,Math.max(260,v.h)),vw=vh*w/h,lim=(c,lo,hi,s)=>hi-lo<=s?(lo+hi)/2:Math.min(hi-s/2,Math.max(lo+s/2,c));
+    const wide=Math.max(0,(H*w/h-bw)/2);
+    return {h:vh,x:lim(v.x,bx-Math.min(PAD[0],wide),bx+bw+Math.min(PAD[0],wide),vw),y:lim(v.y,by0,by0+bh,vh)}};
+  const home=()=>({x:bx+bw/2,y:by0+bh/2,h:homeH()});
+  const draw=()=>{const [w,h]=size();V=clamp(V);const vw=V.h*w/h,k=V.h/h*Math.max(.8,parseFloat(getComputedStyle(document.documentElement).fontSize)/16);
+    svg.setAttribute('viewBox',`${V.x-vw/2} ${V.y-V.h/2} ${vw} ${V.h}`);$$('.at',gp).forEach(g=>g.setAttribute('transform',`translate(${g.dataset.x} ${g.dataset.y}) scale(${k})`))};
+  const toMap=(cx,cy)=>{const r=el.getBoundingClientRect(),q=V.h/r.height;return [V.x+(cx-r.left-r.width/2)*q,V.y+(cy-r.top-r.height/2)*q]};
+  const zoom=(f,cx,cy)=>{cancelAnimationFrame(raf);const r=el.getBoundingClientRect();cx??=r.left+r.width/2;cy??=r.top+r.height/2;const a=toMap(cx,cy);V=clamp({...V,h:V.h*f});const b=toMap(cx,cy);V.x+=a[0]-b[0];V.y+=a[1]-b[1];draw()};
+  const fly=(to,ms=1100)=>{cancelAnimationFrame(raf);to=clamp(to);if(calm){V=to;return draw()}const from={...V},t0=performance.now();const step=t=>{if(!el.isConnected)return;const k=Math.min(1,Math.max(0,(t-t0)/ms)),e=k<.5?2*k*k:1-(2-2*k)**2/2;V={x:from.x+(to.x-from.x)*e,y:from.y+(to.y-from.y)*e,h:from.h*(to.h/from.h)**e};draw();if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step)};
+  const put=(c,p,anim)=>{$(`.at[data-c="${c}"]`,gp)?.remove();if(!p)return;const [x,y]=fw(p);gp.insertAdjacentHTML('beforeend',`<g class="at" data-c="${c}" data-x="${x}" data-y="${y}"><g${anim?' class="drop"':''}>${pinShape(c)}</g></g>`);draw()};
+  const line=(c,a,b)=>{const p=fw(a),q=fw(b);gl.insertAdjacentHTML('beforeend',`<path class="ln" style="stroke:${PIN[c]}" d="M${p}L${q}"/>`)};
+  const fit=ps=>{const q=ps.map(fw),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys),[w,h]=size();
+    const vh=Math.max(700,(y1-y0)*1.55,(x1-x0)*1.35*h/w);fly({x:(x0+x1)/2,y:(y0+y1)/2-vh*.05,h:vh})};
+  /* a click puts the pin, a drag moves the map, the wheel or two fingers zoom */
+  const P=new Map();let moved=false,start=null,pinch=0;
+  svg.addEventListener('pointerdown',e=>{if(e.button)return;cancelAnimationFrame(raf);try{svg.setPointerCapture(e.pointerId)}catch{}P.set(e.pointerId,[e.clientX,e.clientY]);if(P.size===1){moved=false;start=[e.clientX,e.clientY]}else{moved=true;pinch=0}});
+  svg.addEventListener('pointermove',e=>{const o=P.get(e.pointerId);if(!o)return;const n=[e.clientX,e.clientY];
+    if(P.size===1){if(!moved&&Math.hypot(n[0]-start[0],n[1]-start[1])<7)return;const from=moved?o:start;moved=true;el.classList.add('drag');const q=V.h/size()[1];V.x-=(n[0]-from[0])*q;V.y-=(n[1]-from[1])*q;P.set(e.pointerId,n);draw()}
+    else{P.set(e.pointerId,n);const [a,b]=[...P.values()],d=Math.hypot(a[0]-b[0],a[1]-b[1]);if(pinch)zoom(pinch/d,(a[0]+b[0])/2,(a[1]+b[1])/2);pinch=d}});
+  const up=e=>{if(!P.delete(e.pointerId))return;el.classList.remove('drag');if(!P.size&&!moved&&e.type==='pointerup'&&place)place(inv(toMap(e.clientX,e.clientY)))};
+  svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
+  el.addEventListener('wheel',e=>{e.preventDefault();zoom(Math.exp(Math.max(-120,Math.min(120,e.deltaMode?e.deltaY*30:e.deltaY))*.0022),e.clientX,e.clientY)},{passive:false});
+  $('.zoom',el).onclick=e=>{const z=e.target.dataset.z;if(z==='all')fly(home(),500);else if(z)zoom(z==='in'?.62:1/.62)};
+  const ro=new ResizeObserver(()=>{if(!el.isConnected)return ro.disconnect();const full=V.h>=V.H-1;V=full?home():V;draw();V.H=homeH()});
+  V=home();V.H=V.h;pins.forEach((p,c)=>put(c,p));draw();V.H=homeH();ro.observe(el);
+  return M={el,put,line,fit,zoom,home:()=>fly(home(),500),nudge:(p,dx,dy)=>{const [x,y]=fw(p),q=V.h/size()[1]*4;return inv([x+dx*q,y+dy*q])},view:()=>V};
+}
+
+const app=$('#app'), dlg=$('#dlg');
+dlg.addEventListener('click',e=>{if(e.target===dlg||dlg.className==='photo')dlg.close()});
+
+/* ---------- start ---------- */
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const opts=(id,label,vals,cur,show)=>`<fieldset><legend>${label}</legend>${vals.map(v=>`<label class="pick"><input type="radio" name="${id}" id="${id}-${v}" value="${v}"${v===cur?' checked':''}><span>${show(v)}</span></label>`).join('')}</fieldset>`;
+const left=()=>{const f=D.filter(x=>!played.includes(x.nr)).length;return f===D.length?'':`Vēl nespēlētas vietas: ${f} no ${D.length}. Tās nāks pirmās.`};
+function start(){
+  stop();G=null;saveG();M=null;
+  app.innerHTML=`<div class="start"><div class="scene">${scene()}</div><form class="set" id="f"><h1>Kur tas ir?</h1>
+  <p class="rule">Divas bildes no vienas vietas Eiropas Savienībā. Katra komanda ieliek kartē savu spraudīti, kamēr otra neskatās. Jo tuvāk īstajai vietai, jo vairāk punktu: līdz ${group(MOST)} par vietu.</p>
+  <div class="names">${[0,1].map(t=>`<label class="t${t}">${t+1}. komanda<input id="n${t}" maxlength="18" autocomplete="off" value="${esc(O.names[t])}"></label>`).join('')}</div>
+  <div class="opts">${opts('n','Vietas spēlē',[5,10,15,20],O.n,v=>v)}${opts('look','Bilžu skatīšanai',[15,30,45,60],O.look,v=>v+' s')}${opts('pin','Spraudītes likšanai',[30,45,60,90],O.pin,v=>v+' s')}${opts('first','Pirmā spraudīti liek',[0,1],O.first,v=>v+1+'. komanda')}</div>
+  <div class="row"><button class="go" id="go">Sākt spēli</button><button type="button" class="quiet" id="full">Pa visu ekrānu</button></div>
+  <p class="small"><span id="left">${left()}</span>${played.length?' <button type="button" class="quiet" id="again" style="min-height:0;padding:.1rem .6rem">Aizmirst spēlētās</button>':''}</p></form></div>`;
+  $('#f').addEventListener('input',e=>{const t=e.target;if(t.id==='n0'||t.id==='n1')O.names[+t.id[1]]=t.value.trim()||['Sarkanie','Zilie'][+t.id[1]];else O[t.name]=+t.value;saveO()});
+  $('#f').addEventListener('submit',e=>{e.preventDefault();begin()});
+  $('#full').onclick=full;if($('#again'))$('#again').onclick=e=>{played=[];mem.set('played',played);$('#left').textContent='';e.target.remove()};
+}
+function begin(){
+  const ids=D.map(x=>x.nr),pick=[...shuffle(ids.filter(n=>!played.includes(n))),...shuffle(ids.filter(n=>played.includes(n)))].slice(0,O.n);
+  G={order:pick.sort((a,b)=>by.get(a).level-by.get(b).level),i:0,phase:'look',turn:0,left:O.look,paused:false,pins:[null,null],hist:[]};   // easy places first
+  saveG();snd.go();item();
+}
+
+/* ---------- play: look → hand → pin → hand → pin → show ---------- */
+const X=()=>by.get(G.order[G.i]), who=(turn=G.turn)=>(O.first+G.i+turn)%2;
+const score=()=>G.hist.reduce((s,h)=>[s[0]+h.pts[0],s[1]+h.pts[1]],[0,0]);
+let clk,last=0;
+function stop(){clearInterval(clk)}
+function item(){
+  stop();
+  app.innerHTML=`<div class="play"><header class="top"><div class="team" id="s0">${mitten(0)}<span>${esc(O.names[0])}</span><b></b></div><div class="mid">${G.i+1}. vieta no ${G.order.length}<div class="row"><button class="quiet" id="pause"></button><button class="quiet" id="mute"></button><button class="quiet" id="full">Pa visu ekrānu</button><button class="quiet" id="quit">Beigt</button></div></div><div class="team r" id="s1"><b></b><span>${esc(O.names[1])}</span>${mitten(1)}</div></header><section class="stage"></section><section class="act" aria-live="polite"></section></div>`;
+  $('#pause').onclick=pause;$('#mute').onclick=mute;$('#full').onclick=full;$('#quit').onclick=quit;
+  act();clk=setInterval(tick,200);last=performance.now();
+  const nx=by.get(G.order[G.i+1]);if(nx)nx.photos.forEach(p=>{new Image().src='foto/'+p});
+  scrollTo(0,0);
+}
+const pic=(p,i)=>`<button class="pic" data-p="${p}" aria-label="${i+1}. bilde, palielināt"><img src="foto/${p}" alt="${i+1}. bilde"></button>`;
+const pics=x=>x.photos.map(pic).join('');
+function big(){$$('.stage .pic').forEach(b=>b.onclick=()=>{dlg.className='photo';dlg.innerHTML=`<img src="foto/${b.dataset.p}" alt="">`;dlg.showModal()})}
+function heads(){const s=score();[0,1].forEach(t=>$('#s'+t+' b').textContent=group(s[t]));$('#pause').textContent=G.paused?'Turpināt laiku':'Pauze';$('#pause').hidden=!O[G.phase];$('#mute').textContent=O.sound?'Izslēgt skaņu':'Ieslēgt skaņu'}
+function go(p){G.phase=p;G.left=O[p]??0;G.paused=false;last=performance.now();act();saveG()}
+function act(anim=false){
+  if(dlg.open&&dlg.className==='photo')dlg.close();
+  const x=X(),t=who(),el=$('.act'),st=$('.stage'),time='<div class="bar"></div>',clock='<div class="clock" role="timer" aria-live="off"></div>';
+  heads();
+  if(G.phase==='look'||G.phase==='hand'){
+    if(!$('.look')){st.className='stage look';st.innerHTML=pics(x);big()}
+    if(G.phase==='look'){
+      el.innerHTML=time+`<p class="q">Kur tas ir?<small>Skatāmies abas komandas. Uzklikšķini uz bildes, lai palielinātu.</small></p><div class="do"><button id="nx">Gatavs</button></div>`+clock;
+      $('#nx').onclick=()=>go('hand');
+    }else{
+      el.innerHTML=`<p class="q">${chip(1-t)} aizgriežas. Spraudīti liek ${chip(t)}<small>${G.turn?'Pirmā spraudīte ir paslēpta.':'Laiks sāksies, kad nospiedīsi pogu.'}</small></p><div class="do"><button id="nx">Neviens neskatās, sākam</button></div>`;
+      $('#nx').onclick=()=>{snd.go();go('pin')};
+    }
+  }else if(G.phase==='pin'){
+    st.className='stage pin';st.innerHTML=`<div class="side">${pics(x)}</div><div class="mapbox"></div>`;big();
+    el.innerHTML=time+`<p class="q">${chip(t)}, kur ir šī vieta?<small>Uzklikšķini kartē. Rullītis pietuvina, velkot karti pārvieto.</small></p><div class="do"><button id="nx">Apstiprināt</button><button class="alt" id="no">Neatbildēja</button></div>`+clock;
+    const own=[null,null];own[t]=G.pins[t];
+    map($('.mapbox'),{pins:own,place:p=>{G.pins[t]=p;M.put(t,p,true);$('#nx').disabled=false;snd.put();saveG()}});
+    $('#nx').disabled=!G.pins[t];$('#nx').onclick=lock;$('#no').onclick=()=>{G.pins[t]=null;lock()};
+  }else result(anim);
+  face();
+}
+function lock(){if(G.turn===0){G.turn=1;return go('hand')}
+  const x=X(),d=G.pins.map(p=>p&&dist(p,x.at));
+  G.hist.push({nr:x.nr,pins:G.pins,d,pts:d.map(points)});
+  if(!played.includes(x.nr)){played.push(x.nr);mem.set('played',played)}
+  G.phase='show';G.paused=false;saveG();act(true);
+}
+function face(){
+  const c=$('.clock');if(!c)return;const l=G.left,s=Math.ceil(l);
+  c.textContent=s>0?s:s===0?'0':'+'+-s;c.className='clock'+(l<=0?' over':l<=10&&G.phase==='pin'?' hot':'');
+  $('.bar').style.transform=`scaleX(${Math.max(0,l/O[G.phase])})`;
+}
+function tick(){
+  const now=performance.now(),dt=(now-last)/1000;last=now;if(G.paused||!O[G.phase]||dlg.open&&dlg.className==='ask')return;
+  const was=Math.ceil(G.left);G.left-=dt;const s=Math.ceil(G.left);
+  if(s!==was){saveG();
+    if(G.phase==='look'){if(s<=0){snd.go();return go('hand')}}
+    else if(s===0&&was>0)snd.late();else if(s>0&&s<=10)snd.tick()}
+  face();
+}
+function pause(){if(!O[G.phase])return;G.paused=!G.paused;heads()}
+function mute(){O.sound=!O.sound;saveO();heads()}
+function full(){const d=document;try{(d.fullscreenElement?d.exitFullscreen():d.documentElement.requestFullscreen()).catch?.(()=>{})}catch{}}
+const kms=d=>d==null?'Nav spraudītes':d<1?'Mazāk par 1 km':`${group(Math.round(d))} km`;
+const credit=x=>`Foto: ${x.credits.map((c,i)=>`<a href="${esc(c.url)}" target="_blank" rel="noopener">${esc(c.by)}</a>, ${c.lurl?`<a href="${esc(c.lurl)}" target="_blank" rel="noopener">${esc(c.lic)}</a>`:esc(c.lic)}`).join('; ')} (apgrieztas)`;
+function result(anim){
+  const x=X(),h=G.hist.at(-1),el=$('.act'),st=$('.stage'),end=G.i+1>=G.order.length,has=h.pins.filter(Boolean);
+  const best=h.pts[0]===h.pts[1]?-1:h.pts[0]>h.pts[1]?0:1;
+  st.className='stage show';st.innerHTML=`<div class="panel"></div><div class="mapbox"></div>`;map($('.mapbox'),{pins:h.pins,key:false});
+  const done=()=>{
+    if(!st.isConnected||G?.phase!=='show')return;
+    h.pins.forEach((p,c)=>{if(p)M.line(c,p,x.at)});M.put(2,x.at,anim);if(has.length)M.fit([...has,x.at]);else M.fit([x.at]);
+    $('.panel').innerHTML=`<div><h2>${esc(x.name)}</h2><p class="land">${esc(x.land)}${x.orig?` <span style="font-weight:400">(${esc(x.orig)})</span>`:''}</p></div><p class="note">${esc(x.note)}</p>${[0,1].map(t=>`<div class="res t${t}"><span class="who">${esc(O.names[t])}${best===t&&h.d[1-t]!=null?'<span class="best">tuvāk</span>':''}</span><span class="num">+${group(h.pts[t])}</span><span class="far">${kms(h.d[t])}</span><i style="--w:${h.pts[t]/MOST*100}%"></i></div>`).join('')}<div class="duo">${pics(x)}</div><p class="cr">${credit(x)}</p>`;big();
+    el.innerHTML=`<p class="q">${best<0?(h.pts[0]?'Vienādi punkti abiem!':'Šoreiz bez punktiem.'):`${h.d[1-best]==null?'Punktus saņem':'Tuvāk ir'} ${chip(best)}`}</p><div class="do"><button id="nx">${end?'Rezultāts':'Nākamā vieta'}</button></div>`;
+    heads();$('#nx').onclick=next;if(anim){snd.win();if(best>=0)$('#s'+best).classList.add('bump')}};
+  if(!anim||calm)return done();
+  const s=score();[0,1].forEach(t=>$('#s'+t+' b').textContent=group(s[t]-h.pts[t]));
+  $('.panel').innerHTML='<h2>Un īstā vieta ir…</h2>';el.innerHTML='<p class="q">Abas spraudītes ir kartē.</p>';
+  [0,1,2,3,4,5].forEach(i=>beep(300+i*60,.07,.07,i*.28));setTimeout(done,1900);
+}
+function next(){if(G.i+1>=G.order.length){G.over=true;saveG();return finish()}G.i++;Object.assign(G,{phase:'look',turn:0,left:O.look,paused:false,pins:[null,null]});saveG();item()}
+function quit(){
+  dlg.className='ask';dlg.innerHTML=`<h2>Beigt spēli?</h2><p>${G.hist.length?'Punktus var saskaitīt par jau izspēlētajām vietām.':'Vēl neviena vieta nav izspēlēta.'}</p><div class="row" style="margin-top:1rem"><button id="k">Turpināt spēli</button>${G.hist.length?'<button class="quiet" id="r">Rādīt rezultātu</button>':''}<button class="quiet" id="h">Uz sākumu</button></div>`;
+  $('#k').onclick=()=>dlg.close();if($('#r'))$('#r').onclick=()=>{dlg.close();G.over=true;saveG();finish()};$('#h').onclick=()=>{dlg.close();start()};dlg.showModal();
+}
+
+/* ---------- end ---------- */
+function finish(){
+  stop();M=null;const s=score(),w=s[0]===s[1]?-1:s[0]>s[1]?0:1,all=G.hist.flatMap(h=>h.d).filter(d=>d!=null),top=Math.min(...all);
+  app.innerHTML=`<div class="end"><section class="fin"><div>${mitten(0)}<p><span>${esc(O.names[0])}</span><b>${group(s[0])}</b></p></div><h1>${w<0?'Neizšķirts!':`Uzvar ${esc(O.names[w])}!`}</h1><div><p><span>${esc(O.names[1])}</span><b>${group(s[1])}</b></p>${mitten(1)}</div></section>
+  <div class="row"><button class="go" id="ag">Vēl viena spēle</button></div>
+  <ul class="list">${G.hist.map(h=>{const x=by.get(h.nr);return `<li><img src="foto/${x.photos[0]}" alt=""><div><strong>${esc(x.name)}, ${esc(x.land)}</strong><span class="row" style="gap:.35rem">${[0,1].map(t=>`<span class="chip t${t}">${kms(h.d[t])}, +${group(h.pts[t])}</span>`).join('')}</span>${h.d.includes(top)?'<span class="cr" style="font-weight:700">Precīzākā spraudīte spēlē</span>':''}<span class="cr">${credit(x)}</span></div></li>`}).join('')}</ul><p class="small">Karte: Natural Earth.</p></div>`;
+  $('#ag').onclick=()=>{O.first=1-O.first;saveO();start()};scrollTo(0,0);
+}
+
+/* ---------- keys ---------- */
+const ARROW={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+addEventListener('keydown',e=>{
+  if(!G||G.over||dlg.open||e.ctrlKey||e.metaKey||e.altKey)return;
+  const k=e.key,on=e.target.closest?.('button');let hit=true;
+  if(ARROW[k]&&G.phase==='pin'&&G.pins[who()]){const t=who();G.pins[t]=M.nudge(G.pins[t],...ARROW[k]);M.put(t,G.pins[t]);saveG()}
+  else if(e.repeat)hit=false;
+  else if((k===' '||k==='Enter')&&!on){const n=$('#nx');if(n&&!n.disabled)n.click();else hit=false}
+  else if((k==='+'||k==='=')&&M)M.zoom(.62);else if(k==='-'&&M)M.zoom(1/.62);else if(k==='0'&&M)M.home();
+  else if(/^p$/i.test(k))pause();else if(/^f$/i.test(k))full();else if(/^m$/i.test(k))mute();
+  else hit=false;
+  if(hit)e.preventDefault();
+});
+
+/* a reload goes on with the same game, with the time paused */
+G=mem.get('game',null);
+if(G&&G.order?.every(n=>by.has(n))){if(G.over)finish();else{if(O[G.phase])G.paused=true;item()}}else start();
+}
+</script>
+</body>
+</html>
